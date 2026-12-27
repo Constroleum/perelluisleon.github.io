@@ -190,6 +190,8 @@ document.addEventListener('change',ev=>{const g=ev.target;
  if(g.id==='fc')updSum();
  if(g.id==='zs'){F.z=g.value;filter()}
  if(g.id==='lang'){try{localStorage.pll_lang=g.value}catch(_){}const a=document.querySelector('link[rel=alternate][hreflang="'+g.value+'"]');location.href=a?a.href:SEG[g.value].h}});
+/* Al volver con «Atrás» el navegador restaura el selector con el idioma elegido antes: se reajusta al de la página */
+addEventListener('pageshow',()=>{const s=$('#lang');if(s)s.value=lang;try{localStorage.pll_lang=lang}catch(_){}});
 document.addEventListener('submit',ev=>{const f=ev.target;
  if(f.id==='cf'){ev.preventDefault();const d=new FormData(f);location.href=`mailto:${C.email}?subject=${encodeURIComponent((d.get('r')||t('contact'))+' — '+d.get('n'))}&body=${encodeURIComponent(d.get('g')+'\n\n'+d.get('n')+' · '+d.get('m'))}`;$('#cs').textContent=t('sent2')}
  if(f.id==='f'){ev.preventDefault();send(new FormData(f))}});
