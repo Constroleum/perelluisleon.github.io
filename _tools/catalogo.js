@@ -34,6 +34,7 @@ const CSS=`@font-face{font-family:B;src:url(${file('fonts/bricolage.woff2')}) fo
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font:10.5pt/1.55 H,sans-serif;color:#10213A}
+p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}.k,.sig{text-align:left;hyphens:none}
 h1,h2,h3,.b{font-family:B,sans-serif;letter-spacing:-.02em;line-height:1.05}
 .pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:18mm 18mm 20mm}
 .dk{background:#10213A;color:#F4EEE1}.lt{background:#F4EEE1}
@@ -45,10 +46,10 @@ h1,h2,h3,.b{font-family:B,sans-serif;letter-spacing:-.02em;line-height:1.05}
 .cv .hero{width:100%;height:118mm;object-fit:cover;display:block}
 .cv h1{font-size:46pt;font-weight:700;margin:6mm 0 3mm}.cv .sub{font-size:13pt;color:#D7DEE8}
 .cv .line{display:flex;justify-content:space-between;font-size:9pt;letter-spacing:.2em;text-transform:uppercase;color:#A9B8CE;border-top:.4pt solid #27436A;padding-top:4mm}
-.ar{display:grid;grid-template-columns:70mm 1fr;gap:10mm;align-items:start}
-.ar img{width:70mm;height:auto;display:block}
-.ar h2{font-size:26pt;margin:2mm 0 5mm}.ar .lead{font:500 12.5pt/1.4 B,sans-serif;margin-bottom:5mm}
-.ar p{margin-bottom:3.2mm}.q{margin-top:6mm;padding-top:5mm;border-top:.4pt solid #C9C2B2;font-style:italic;color:#33496B}.q .sig{font-style:normal;color:#8A6A22;margin-top:2mm;font-size:9pt;letter-spacing:.15em;text-transform:uppercase}
+.ar{display:grid;grid-template-columns:62mm 1fr;gap:9mm;align-items:start}
+.ar img{width:62mm;height:auto;display:block}
+.ar h2{font-size:24pt;margin:2mm 0 4mm}.ar .lead{font:500 11.5pt/1.4 B,sans-serif;margin-bottom:4mm}
+.ar p{margin-bottom:2.6mm;font-size:10pt;line-height:1.5}.q{margin-top:4mm;padding-top:4mm;border-top:.4pt solid #C9C2B2;font-style:italic;color:#33496B}.q .sig{font-style:normal;color:#8A6A22;margin-top:2mm;font-size:9pt;letter-spacing:.15em;text-transform:uppercase}
 .dv{display:flex;flex-direction:column;justify-content:flex-end;gap:5mm}.dv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
 .dv .in{position:relative;padding-bottom:10mm}.dv h2{font-size:42pt;font-weight:700}.dv p{font-size:12pt;color:#D7DEE8}
 .wk{display:flex;flex-direction:column;gap:9mm;height:250mm}
@@ -85,8 +86,9 @@ function catalog(l){
  pages.push(`<section class="pg lt"><p class="k">Pere Lluís León</p><h2 class="h2">${e(T.exh)}</h2><ul class="ex">${exhib(l)}</ul>${foot()}</section>`);
  /* Lista de precios (puede ocupar dos páginas) */
  const rows=COLS.flatMap(c=>av.filter(w=>w.c===c[0]));
- for(let i=0;i<rows.length;i+=28){
-  pages.push(`<section class="pg lt"><p class="k">Pere Lluís León · ${YEAR}</p><h2 class="h2">${e(T.prices)}</h2><table><thead><tr><th>${e(T.title)}</th><th>${e(T.series)}</th><th>${e(T.dim)}</th><th>${e(T.ref)}</th><th class="r">${e(T.pr)}</th></tr></thead><tbody>${rows.slice(i,i+28).map(w=>`<tr><td><b>${e(w.t)}</b></td><td class="s">${e(cl(w.c,l))}</td><td class="s">${e(dmx(w))}</td><td class="s">PLL-${e(w.id)}</td><td class="r">${e(money(l,pr(w)))}</td></tr>`).join('')}</tbody></table>${i+28>=rows.length?`<p class="nt">${e(T.pnote)} ${e(T.orig)}</p>`:''}${foot()}</section>`);
+ const PER=25;
+ for(let i=0;i<rows.length;i+=PER){
+  pages.push(`<section class="pg lt"><p class="k">Pere Lluís León · ${YEAR}</p><h2 class="h2">${e(T.prices)}</h2><table><thead><tr><th>${e(T.title)}</th><th>${e(T.series)}</th><th>${e(T.dim)}</th><th>${e(T.ref)}</th><th class="r">${e(T.pr)}</th></tr></thead><tbody>${rows.slice(i,i+PER).map(w=>`<tr><td><b>${e(w.t)}</b></td><td class="s">${e(cl(w.c,l))}</td><td class="s">${e(dmx(w))}</td><td class="s">PLL-${e(w.id)}</td><td class="r">${e(money(l,pr(w)))}</td></tr>`).join('')}</tbody></table>${i+PER>=rows.length?`<p class="nt">${e(T.pnote)} ${e(T.orig)}</p>`:''}${foot()}</section>`);
  }
  /* Contraportada */
  pages.push(`<section class="pg dk bk"><img src="${file('img/logo.png')}" alt=""><h2>Pere Lluís León</h2><dl><dt>${e(T.contact)}</dt><dd><a href="mailto:${e(C.email)}">${e(C.email)}</a></dd><dt>${e(Sl.tel)}</dt><dd>+34 93 751 20 87</dd><dt>${e(T.studio)}</dt><dd>Premià de Mar, Barcelona</dd><dt>Web</dt><dd><a href="https://perelluisleon.art">perelluisleon.art</a></dd><dt>Instagram</dt><dd>@perelluisleon</dd></dl><p class="hd">${e(T.hd)} ${e(T.web)}: perelluisleon.art</p></section>`);
